@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SSB Case Repository</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314663F'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-size='13' fill='white' text-anchor='middle'%3ESSB%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>Demo mode: data is saved only in this browser. Connect the backend in config.js to go live.</div>
+
+  <header class="topbar" id="topbar">
+    <nav class="nav">
+      <div class="nav-side nav-left">
+        <div class="nav-drop">
+          <button class="nav-link" id="about-btn" aria-haspopup="true">About <span class="chev">⌄</span></button>
+          <div class="drop" id="about-drop" hidden>
+            <a href="#/about">How it works</a>
+            <a href="#/contribute">Add a case</a>
+            <a href="#/admin" id="admin-link" hidden>Admin</a>
+          </div>
+        </div>
+        <a class="nav-link" href="#/repository" data-nav="repository">Repository</a>
+      </div>
+      <a class="nav-logo" href="#/repository" aria-label="SSB Case Repository home"><span>SSB</span></a>
+      <div class="nav-side nav-right">
+        <a class="nav-link" href="#/dashboard" data-nav="dashboard">Dashboard</a>
+        <a class="nav-link" href="#/practice" data-nav="practice">Practice</a>
+      </div>
+    </nav>
+    <div class="nav-account" id="account"></div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

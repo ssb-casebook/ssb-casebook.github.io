@@ -1,0 +1,12 @@
+{
+  "name": "ssb-case-repository",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import": "node tools/import-compendiumx.mjs",
+    "serve": "npx --yes http-server -p 8080 -c-1 ."
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

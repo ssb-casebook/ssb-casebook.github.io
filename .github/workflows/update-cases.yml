@@ -1,0 +1,26 @@
+name: Update cases from CompendiumX
+
+# Every Monday, re-import all cases and push them into the Supabase "cases" table.
+# Needs two repo secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL                (Project URL)
+#   SUPABASE_SERVICE_ROLE_KEY   (the secret "service_role" key; never put this in config.js)
+
+on:
+  schedule:
+    - cron: "30 2 * * 1"   # every Monday, 08:00 IST
+  workflow_dispatch: {}     # "Run workflow" button in the Actions tab
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx --yes playwright@1 install --with-deps chromium
+      - run: node tools/import-compendiumx.mjs --upload
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
