@@ -301,7 +301,6 @@
           <div class="tree-wrap"><ul class="org">${nodeHtml(c.tree, 0)}</ul></div>` : ""}
           ${tables}
           ${!c.tree && !tables ? `<p class="plain">No drill-down for this case.</p>` : ""}
-          ${c.sourceUrl ? `<div class="source">Source: <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">Case CompendiumX</a></div>` : ""}
         </div>
       </section>`;
 
